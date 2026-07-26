@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maison Noir — Fine Fragrance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400&family=Newsreader:ital,wght@0,400;0,500;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --oxblood: #2b0f14;
+    --oxblood-deep: #1c090c;
+    --bone: #ede6d6;
+    --brass: #b08d57;
+    --brass-bright: #d4af7a;
+    --blush: #d9b8b0;
+    --ink: #14100d;
+    --line: rgba(237,230,214,0.16);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background: var(--oxblood-deep);
+    color: var(--bone);
+    font-family: 'Newsreader', serif;
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  ::selection{ background: var(--brass); color: var(--ink); }
+  a{color:inherit;}
+  h1,h2,h3,.display{
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .label{
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--brass-bright);
+  }
+  .wrap{ max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+
+  header{
+    position: sticky; top:0; z-index: 50;
+    background: rgba(28,9,12,0.86);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 20px 32px;
+    max-width: 1180px; margin: 0 auto;
+  }
+  .logo{ font-family:'Fraunces',serif; font-size: 1.35rem; font-weight:600; letter-spacing: 0.02em;}
+  .logo span{ color: var(--brass-bright); font-style: italic; font-weight: 300;}
+  .nav-links{ display:flex; gap:36px; list-style:none; }
+  .nav-links a{ text-decoration:none; font-family:'Space Mono',monospace; font-size:0.74rem; letter-spacing:0.1em; text-transform:uppercase; color: var(--bone); opacity:0.75; transition: opacity .2s; position:relative;}
+  .nav-links a:hover{ opacity:1; }
+  .cart-btn{
+    background:none; border:1px solid var(--brass); color: var(--bone);
+    font-family:'Space Mono',monospace; font-size:0.74rem; letter-spacing:0.1em; text-transform:uppercase;
+    padding: 9px 16px; cursor:pointer; display:flex; align-items:center; gap:8px;
+    transition: background .2s, color .2s;
+  }
+  .cart-btn:hover{ background: var(--brass); color: var(--ink); }
+  .cart-count{ font-weight:700; }
+
+  .hero{
+    position: relative;
+    padding: 110px 32px 100px;
+    display:grid; grid-template-columns: 1.1fr 0.9fr; gap: 64px; align-items:center;
+    max-width: 1180px; margin: 0 auto;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; top:-20%; right:-10%; width:520px; height:520px;
+    background: radial-gradient(circle, rgba(176,141,87,0.16) 0%, transparent 70%);
+    pointer-events:none;
+  }
+  .hero-eyebrow{ margin-bottom: 22px; }
+  .hero h1{
+    font-size: clamp(2.6rem, 5vw, 4.4rem);
+    line-height: 0.98;
+    margin-bottom: 26px;
+  }
+  .hero h1 em{ font-style: italic; color: var(--brass-bright); font-weight:300; }
+  .hero p{ color: rgba(237,230,214,0.72); max-width: 46ch; margin-bottom: 34px; font-size:1.05rem; }
+  .btn-primary{
+    display:inline-block; background: var(--brass); color: var(--ink); text-decoration:none;
+    font-family:'Space Mono',monospace; font-size:0.78rem; letter-spacing:0.12em; text-transform:uppercase;
+    padding: 16px 30px; border:1px solid var(--brass); cursor:pointer; transition: background .2s, color .2s;
+  }
+  .btn-primary:hover{ background:transparent; color: var(--bone); }
+  .btn-ghost{
+    display:inline-block; background: transparent; color: var(--bone); text-decoration:none;
+    font-family:'Space Mono',monospace; font-size:0.78rem; letter-spacing:0.12em; text-transform:uppercase;
+    padding: 16px 24px; border:1px solid var(--line); cursor:pointer; margin-left:14px; transition:border-color .2s;
+  }
+  .btn-ghost:hover{ border-color: var(--brass); }
+
+  .bottle-stage{ position:relative; height: 420px; display:flex; align-items:flex-end; justify-content:center; }
+  .bottle{ position:relative; width: 130px; height: 300px; }
+  .bottle .cap{
+    width: 46px; height: 34px; margin: 0 auto;
+    background: linear-gradient(180deg, var(--brass-bright), var(--brass));
+    border-radius: 3px 3px 0 0;
+  }
+  .bottle .neck{ width: 22px; height: 18px; margin: 0 auto; background: rgba(237,230,214,0.14); }
+  .bottle .body{
+    width: 130px; height: 250px;
+    background: rgba(237,230,214,0.06);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    position: relative;
+    overflow:hidden;
+    backdrop-filter: blur(2px);
+  }
+  .bottle .liquid{
+    position:absolute; left:0; right:0; bottom:0;
+    height: 62%;
+    background: linear-gradient(180deg, rgba(176,141,87,0.55), rgba(43,15,20,0.85));
+    animation: settle 3.5s ease-in-out infinite alternate;
+  }
+  @keyframes settle{ from{ height: 60%; } to{ height: 64%; } }
+  .bottle .label-plate{
+    position:absolute; left:14px; right:14px; top:70px;
+    border-top:1px solid var(--brass); border-bottom:1px solid var(--brass);
+    padding: 10px 0; text-align:center;
+  }
+  .bottle .label-plate .name{ font-family:'Fraunces',serif; font-style:italic; font-size:0.82rem; color:var(--bone); }
+  .bottle .label-plate .no{ font-family:'Space Mono',monospace; font-size:0.6rem; color: var(--brass-bright); margin-top:4px; letter-spacing:0.08em;}
+  .bottle-shadow{
+    position:absolute; bottom:-10px; left:50%; transform:translateX(-50%);
+    width: 160px; height: 22px; border-radius:50%;
+    background: radial-gradient(ellipse, rgba(0,0,0,0.5), transparent 70%);
+  }
+
+  .pyramid-section{ padding: 90px 32px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); background: rgba(237,230,214,0.02);}
+  .pyramid-section .wrap{ display:grid; grid-template-columns: 0.85fr 1.15fr; gap:70px; align-items:center;}
+  .pyramid-section h2{ font-size: 2rem; margin-bottom:18px; }
+  .pyramid-section > .wrap > div:first-child p{ color: rgba(237,230,214,0.68); max-width:42ch; }
+  .notes{ display:flex; flex-direction:column; gap:0; }
+  .note-row{
+    display:grid; grid-template-columns: 90px 1fr; gap:24px; align-items:center;
+    padding: 22px 0; border-bottom: 1px solid var(--line);
+  }
+  .note-row:last-child{ border-bottom:none; }
+  .note-tier{ font-family:'Space Mono',monospace; font-size:0.68rem; letter-spacing:0.12em; text-transform:uppercase; color: var(--brass-bright); }
+  .note-tier small{ display:block; color: rgba(237,230,214,0.5); font-size:0.62rem; margin-top:4px; letter-spacing:0.06em;}
+  .note-items{ display:flex; flex-wrap:wrap; gap:10px; }
+  .note-chip{ font-family:'Newsreader',serif; font-style:italic; font-size:0.95rem; color: var(--bone); border:1px solid var(--line); padding:6px 14px; border-radius: 20px; }
+
+  .collection{ padding: 100px 32px; }
+  .section-head{ display:flex; justify-content:space-between; align-items:flex-end; margin-bottom: 50px; flex-wrap:wrap; gap:20px;}
+  .section-head h2{ font-size: 2.2rem; }
+  .section-head p{ color: rgba(237,230,214,0.6); max-width: 40ch; }
+  .grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  .product{
+    border:1px solid var(--line); padding: 28px 24px 26px;
+    display:flex; flex-direction:column; gap:16px;
+    transition: border-color .25s, transform .25s;
+    position:relative;
+  }
+  .product:hover{ border-color: var(--brass); transform: translateY(-4px); }
+  .product .batch{ font-family:'Space Mono',monospace; font-size:0.62rem; color: rgba(237,230,214,0.4); letter-spacing:0.1em; }
+  .product-visual{ height:170px; display:flex; align-items:flex-end; justify-content:center; }
+  .product-img{
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    border: 1px solid var(--line);
+  }
+  .mini-bottle{ width:64px; height:150px; position:relative; }
+  .mini-bottle .cap{ width:24px; height:16px; margin:0 auto; background: var(--brass-bright); border-radius:2px 2px 0 0; }
+  .mini-bottle .body{ width:64px; height:126px; border:1px solid var(--line); background: rgba(237,230,214,0.05); border-radius:4px; overflow:hidden; position:relative;}
+  .mini-bottle .liquid{ position:absolute; left:0; right:0; bottom:0; background: linear-gradient(180deg, rgba(176,141,87,0.5), rgba(43,15,20,0.85)); }
+  .product h3{ font-size:1.3rem; font-weight:500; }
+  .product .desc{ color: rgba(237,230,214,0.62); font-size:0.92rem; flex-grow:1; }
+  .product-foot{ display:flex; align-items:center; justify-content:space-between; margin-top:6px; }
+  .price{ font-family:'Space Mono',monospace; font-size:0.95rem; color: var(--brass-bright); }
+  .add-btn{
+    background:none; border:1px solid var(--bone); color:var(--bone);
+    font-family:'Space Mono',monospace; font-size:0.68rem; letter-spacing:0.1em; text-transform:uppercase;
+    padding:9px 14px; cursor:pointer; transition: background .2s, color .2s;
+  }
+  .add-btn:hover{ background: var(--bone); color: var(--ink); }
+  .add-btn.added{ background: var(--brass); border-color: var(--brass); color: var(--ink); }
+
+  footer{ padding: 60px 32px 40px; border-top:1px solid var(--line); }
+  footer .wrap{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px; }
+  footer .logo{ font-size:1.1rem; }
+  footer p{ font-family:'Space Mono',monospace; font-size:0.68rem; letter-spacing:0.08em; color: rgba(237,230,214,0.45); }
+
+  .overlay{
+    position:fixed; inset:0; background: rgba(0,0,0,0.55); opacity:0; pointer-events:none;
+    transition: opacity .3s; z-index: 90;
+  }
+  .overlay.open{ opacity:1; pointer-events:auto; }
+  .drawer{
+    position:fixed; top:0; right:0; height:100%; width: 420px; max-width: 92vw;
+    background: var(--oxblood); border-left:1px solid var(--line);
+    transform: translateX(100%); transition: transform .35s ease;
+    z-index: 95; display:flex; flex-direction:column;
+  }
+  .drawer.open{ transform: translateX(0); }
+  .drawer-head{ padding: 26px 28px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center;}
+  .drawer-head h3{ font-size:1.3rem; }
+  .close-btn{ background:none; border:none; color:var(--bone); font-size:1.4rem; cursor:pointer; line-height:1; }
+  .drawer-items{ flex:1; overflow-y:auto; padding: 10px 28px; }
+  .cart-item{ display:flex; gap:16px; padding: 20px 0; border-bottom:1px solid var(--line); align-items:center; }
+  .cart-item .mini-bottle{ width:38px; height:80px; flex-shrink:0; }
+  .cart-item .mini-bottle .body{ width:38px; height:66px; }
+  .cart-item .mini-bottle .cap{ width:16px; height:10px; }
+  .ci-info{ flex:1; }
+  .ci-info h4{ font-family:'Fraunces',serif; font-weight:500; font-size:1rem; margin-bottom:4px;}
+  .ci-info .price{ font-size:0.82rem; }
+  .qty-row{ display:flex; align-items:center; gap:10px; margin-top:8px; }
+  .qty-btn{ background:none; border:1px solid var(--line); color:var(--bone); width:24px; height:24px; cursor:pointer; font-family:'Space Mono',monospace; }
+  .qty-btn:hover{ border-color: var(--brass); }
+  .remove-link{ font-family:'Space Mono',monospace; font-size:0.62rem; letter-spacing:0.08em; text-transform:uppercase; color: rgba(237,230,214,0.4); background:none; border:none; cursor:pointer; margin-top:8px; display:block; }
+  .remove-link:hover{ color: var(--blush); }
+  .empty-cart{ padding: 60px 0; text-align:center; color: rgba(237,230,214,0.5); font-style:italic; }
+  .drawer-foot{ padding: 24px 28px 28px; border-top:1px solid var(--line); }
+  .subtotal-row{ display:flex; justify-content:space-between; font-family:'Space Mono',monospace; font-size:0.85rem; margin-bottom:18px; }
+  .subtotal-row .amt{ color: var(--brass-bright); }
+  .checkout-btn{ width:100%; }
+
+  .modal{
+    position:fixed; inset:0; z-index:110; display:flex; align-items:center; justify-content:center;
+    opacity:0; pointer-events:none; transition: opacity .3s;
+  }
+  .modal.open{ opacity:1; pointer-events:auto; }
+  .modal-panel{
+    background: var(--oxblood); border:1px solid var(--brass); max-width: 460px; width: 92vw;
+    padding: 40px 36px; max-height: 88vh; overflow-y:auto; position:relative;
+  }
+  .modal-panel h3{ font-size:1.6rem; margin-bottom: 8px; }
+  .modal-panel .sub{ color: rgba(237,230,214,0.6); font-size:0.9rem; margin-bottom:28px; }
+  .field{ margin-bottom:18px; }
+  .field label{ display:block; font-family:'Space Mono',monospace; font-size:0.66rem; letter-spacing:0.1em; text-transform:uppercase; color: var(--brass-bright); margin-bottom:8px; }
+  .field input{
+    width:100%; background: rgba(237,230,214,0.05); border:1px solid var(--line); color: var(--bone);
+    padding: 12px 14px; font-family:'Newsreader',serif; font-size:0.95rem;
+  }
+  .field input:focus{ outline:none; border-color: var(--brass); }
+  .field-row{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .modal-close{ position:absolute; top:20px; right:20px; background:none; border:none; color:var(--bone); font-size:1.3rem; cursor:pointer; }
+  .modal-total{ display:flex; justify-content:space-between; padding: 16px 0; border-top:1px solid var(--line); margin: 20px 0; font-family:'Space Mono',monospace; }
+  .place-order{ width:100%; margin-top:6px; }
+  .confirm-view{ text-align:center; padding: 20px 0; }
+  .confirm-view .mark{ font-size:2.4rem; color: var(--brass-bright); margin-bottom:18px; }
+
+  @media (max-width: 860px){
+    .hero{ grid-template-columns:1fr; padding-top:70px; }
+    .bottle-stage{ height:280px; }
+    .pyramid-section .wrap{ grid-template-columns:1fr; }
+    .grid{ grid-template-columns:1fr 1fr; }
+    .nav-links{ display:none; }
+  }
+  @media (max-width: 560px){
+    .grid{ grid-template-columns:1fr; }
+    .field-row{ grid-template-columns:1fr; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav>
+    <div class="logo">MAISON<span> Noir</span></div>
+    <ul class="nav-links">
+      <li><a href="#collection">Collection</a></li>
+      <li><a href="#pyramid">Composition</a></li>
+      <li><a href="#footer-contact">Atelier</a></li>
+    </ul>
+    <button class="cart-btn" id="cartToggle">Bag <span class="cart-count" id="cartCount">0</span></button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <div class="label hero-eyebrow">Extrait de Parfum — Paris</div>
+    <h1>Scent, decanted <em>from memory.</em></h1>
+    <p>Seven compositions, each built in three tiers and finished by hand in small batches. No shortcuts, no synthetics standing in for the real material.</p>
+    <a href="#collection" class="btn-primary">Shop the Collection</a>
+    <a href="#pyramid" class="btn-ghost">How It's Built</a>
+  </div>
+  <div class="bottle-stage">
+    <div class="bottle">
+      <div class="cap"></div>
+      <div class="neck"></div>
+      <div class="body">
+        <div class="liquid"></div>
+        <div class="label-plate">
+          <div class="name">Noir No. 5</div>
+          <div class="no">BATCH 0224 · 50ML</div>
+        </div>
+      </div>
+    </div>
+    <div class="bottle-shadow"></div>
+  </div>
+</section>
+
+<section class="pyramid-section" id="pyramid">
+  <div class="wrap">
+    <div>
+      <div class="label" style="margin-bottom:16px;">The Composition</div>
+      <h2>Built in three tiers,<br>worn in one breath.</h2>
+      <p>Every Maison Noir fragrance follows the classical pyramid — notes that lift first, notes that settle in for the day, and a base that stays on the skin long after.</p>
+    </div>
+    <div class="notes">
+      <div class="note-row">
+        <div class="note-tier">Top<small>0–15 min</small></div>
+        <div class="note-items">
+          <span class="note-chip">Calabrian bergamot</span>
+          <span class="note-chip">Pink pepper</span>
+          <span class="note-chip">Blood orange</span>
+        </div>
+      </div>
+      <div class="note-row">
+        <div class="note-tier">Heart<small>15 min–3 hrs</small></div>
+        <div class="note-items">
+          <span class="note-chip">Bulgarian rose</span>
+          <span class="note-chip">Iris root</span>
+          <span class="note-chip">Violet leaf</span>
+        </div>
+      </div>
+      <div class="note-row">
+        <div class="note-tier">Base<small>3+ hrs</small></div>
+        <div class="note-items">
+          <span class="note-chip">Oud</span>
+          <span class="note-chip">Vetiver</span>
+          <span class="note-chip">Ambergris accord</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="collection" id="collection">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="label" style="margin-bottom:14px;">The Collection</div>
+        <h2>Seven bottles, seven moods.</h2>
+      </div>
+      <p>50ml extrait, individually numbered. Each order is decanted the week it ships.</p>
+    </div>
+    <div class="grid" id="productGrid"></div>
+  </div>
+</section>
+
+<footer id="footer-contact">
+  <div class="wrap">
+    <div class="logo">MAISON<span> Noir</span></div>
+    <p>ATELIER PARIS · EST. 2019 · CRUELTY-FREE · HAND-DECANTED</p>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h3>Your Bag</h3>
+    <button class="close-btn" id="closeDrawer">&times;</button>
+  </div>
+  <div class="drawer-items" id="drawerItems"></div>
+  <div class="drawer-foot">
+    <div class="subtotal-row"><span>Subtotal</span><span class="amt" id="subtotal">$0</span></div>
+    <button class="btn-primary checkout-btn" id="openCheckout">Checkout</button>
+  </div>
+</aside>
+
+<div class="modal" id="modal">
+  <div class="modal-panel" id="modalPanel"></div>
+</div>
+
+<script>
+(function(){
+  const products = [
+    {id:'p1', name:'PINOT NOIR', desc:'Rose and oud over a warm amber base. The signature.', price:180, batch:'0224', image:'https://www.vinesime.fr/img/p/2/0/20.jpg'},
+    {id:'p2', name:'Fumée Blanche', desc:'Smoked vetiver with a cold iris opening.', price:150, batch:'0187', image:'https://www.anuja-paris.com/wp-content/uploads/2025/04/PARFUM-PIVOINE-IMPERIALE-avec-des-fleurs-de-Pivoines-rouges.jpg'},
+    {id:'p3', name:'Ambre Nu', desc:'Bare ambergris, vanilla resin, a single note of tonka.', price:195, batch:'0301', image:'https://example.com/images/ambre-nu.jpg'},
+    {id:'p4', name:'Cuir Sauvage', desc:'Leather accord softened by pink pepper and rose.', price:175, batch:'0142', image:'https://example.com/images/cuir-sauvage.jpg'},
+    {id:'p5', name:'Iris Silence', desc:'Powdery iris root over a quiet musk.', price:160, batch:'0099', image:'https://example.com/images/iris-silence.jpg'},
+    {id:'p6', name:'Bois d\'Été', desc:'Sun-warmed cedar and bergamot, worn light.', price:150, batch:'0256', image:'https://example.com/images/bois-ete.jpg'},
+  ];
+
+  let cart = {}; // id -> qty
+
+  const grid = document.getElementById('productGrid');
+  const drawer = document.getElementById('drawer');
+  const overlay = document.getElementById('overlay');
+  const drawerItems = document.getElementById('drawerItems');
+  const cartCount = document.getElementById('cartCount');
+  const subtotalEl = document.getElementById('subtotal');
+  const modal = document.getElementById('modal');
+  const modalPanel = document.getElementById('modalPanel');
+
+  function fmt(n){ return n.toFixed(0) + ' MAD'; }
+
+  function renderProducts(){
+    grid.innerHTML = products.map(p => `
+      <div class="product">
+        <div class="batch">BATCH ${p.batch} · 50ML</div>
+        <div class="product-visual">
+          <img src="${p.image}" alt="${p.name}" class="product-img">
+        </div>
+        <h3>${p.name}</h3>
+        <div class="desc">${p.desc}</div>
+        <div class="product-foot">
+          <span class="price">${fmt(p.price)}</span>
+          <button class="add-btn" data-id="${p.id}">Add to Bag</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function addToCart(id){
+    cart[id] = (cart[id] || 0) + 1;
+    renderCart();
+    const btn = grid.querySelector(`[data-id="${id}"]`);
+    if(btn){
+      btn.textContent = 'Added';
+      btn.classList.add('added');
+      setTimeout(() => { btn.textContent = 'Add to Bag'; btn.classList.remove('added'); }, 900);
+    }
+  }
+
+  function changeQty(id, delta){
+    if(!cart[id]) return;
+    cart[id] += delta;
+    if(cart[id] <= 0) delete cart[id];
+    renderCart();
+  }
+
+  function removeItem(id){
+    delete cart[id];
+    renderCart();
+  }
+
+  function cartEntries(){
+    return Object.keys(cart).map(id => ({ product: products.find(p => p.id === id), qty: cart[id] }));
+  }
+
+  function renderCart(){
+    const entries = cartEntries();
+    const totalQty = entries.reduce((s,e) => s + e.qty, 0);
+    cartCount.textContent = totalQty;
+
+    if(entries.length === 0){
+      drawerItems.innerHTML = `<div class="empty-cart">Your bag is empty.</div>`;
+      subtotalEl.textContent = fmt(0);
+      return;
+    }
+
+    drawerItems.innerHTML = entries.map(e => `
+      <div class="cart-item">
+        <div class="mini-bottle">
+          <div class="cap"></div>
+          <div class="body"><div class="liquid" style="height:60%"></div></div>
+        </div>
+        <div class="ci-info">
+          <h4>${e.product.name}</h4>
+          <div class="price">${fmt(e.product.price)}</div>
+          <div class="qty-row">
+            <button class="qty-btn" data-action="dec" data-id="${e.product.id}">−</button>
+            <span>${e.qty}</span>
+            <button class="qty-btn" data-action="inc" data-id="${e.product.id}">+</button>
+          </div>
+          <button class="remove-link" data-action="remove" data-id="${e.product.id}">Remove</button>
+        </div>
+      </div>
+    `).join('');
+
+    const subtotal = entries.reduce((s,e) => s + e.product.price * e.qty, 0);
+    subtotalEl.textContent = fmt(subtotal);
+  }
+
+  function openDrawer(){ drawer.classList.add('open'); overlay.classList.add('open'); }
+  function closeDrawer(){ drawer.classList.remove('open'); overlay.classList.remove('open'); }
+
+  function renderCheckoutForm(){
+    const entries = cartEntries();
+    const subtotal = entries.reduce((s,e) => s + e.product.price * e.qty, 0);
+    const shipping = subtotal > 0 ? 12 : 0;
+    const total = subtotal + shipping;
+
+    modalPanel.innerHTML = `
+      <button class="modal-close" id="modalClose">&times;</button>
+      <div class="label" style="margin-bottom:14px;">Checkout</div>
+      <h3>Complete your order</h3>
+      <div class="sub">${entries.reduce((s,e)=>s+e.qty,0)} item(s) · shipped in discreet, unbranded packaging</div>
+      <form id="checkoutForm">
+        <div class="field"><label>Full name</label><input required name="name" type="text" placeholder="Jordan Lane"></div>
+        <div class="field"><label>Email</label><input required name="email" type="email" placeholder="jordan@email.com"></div>
+        <div class="field"><label>Shipping address</label><input required name="address" type="text" placeholder="Street address"></div>
+        <div class="field-row">
+          <div class="field"><label>City</label><input required name="city" type="text" placeholder="City"></div>
+          <div class="field"><label>Postal code</label><input required name="zip" type="text" placeholder="00000"></div>
+        </div>
+        <div class="modal-total">
+          <div>
+            <div>Subtotal: ${fmt(subtotal)}</div>
+            <div>Shipping: ${fmt(shipping)}</div>
+          </div>
+          <div style="align-self:flex-end; color:var(--brass-bright); font-size:1.1rem;">${fmt(total)}</div>
+        </div>
+        <button type="submit" class="btn-primary place-order">Send Order via WhatsApp</button>
+      </form>
+    `;
+
+    document.getElementById('modalClose').addEventListener('click', closeModal);
+    document.getElementById('checkoutForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const form = e.target;
+      const name = form.name.value;
+      const email = form.email.value;
+      const address = form.address.value;
+      const city = form.city.value;
+      const zip = form.zip.value;
+      let message = `طلب جديد من Maison Noir%0A%0A`;
+      message += `الاسم: ${name}%0A`;
+      message += `الإيميل: ${email}%0A`;
+      message += `العنوان: ${address}, ${city} ${zip}%0A%0A`;
+      message += `المنتجات:%0A`;
+      entries.forEach(en => {
+        message += `- ${en.product.name} × ${en.qty} = ${fmt(en.product.price * en.qty)}%0A`;
+      });
+      message += `%0Aالشحن: ${fmt(shipping)}%0A`;
+      message += `الإجمالي: ${fmt(total)}`;
+      const phone = "212608773481";
+      const waUrl = `https://wa.me/${phone}?text=${message}`;
+      window.open(waUrl, '_blank');
+      showConfirmation();
+    });
+  }
+
+  function showConfirmation(){
+    modalPanel.innerHTML = `
+      <button class="modal-close" id="modalClose">&times;</button>
+      <div class="confirm-view">
+        <div class="mark">✦</div>
+        <h3>Order placed</h3>
+        <p class="sub">A confirmation has been sent to your email. Your fragrance will ship within 3–5 business days.</p>
+        <button class="btn-primary" id="doneBtn" style="margin-top:10px;">Continue Browsing</button>
+      </div>
+    `;
+    document.getElementById('modalClose').addEventListener('click', finishOrder);
+    document.getElementById('doneBtn').addEventListener('click', finishOrder);
+  }
+
+  function finishOrder(){
+    cart = {};
+    renderCart();
+    closeModal();
+    closeDrawer();
+  }
+
+  function openModal(){
+    if(Object.keys(cart).length === 0) return;
+    renderCheckoutForm();
+    modal.classList.add('open');
+  }
+  function closeModal(){ modal.classList.remove('open'); }
+
+  grid.addEventListener('click', function(e){
+    const btn = e.target.closest('.add-btn');
+    if(btn) addToCart(btn.dataset.id);
+  });
+
+  drawerItems.addEventListener('click', function(e){
+    const btn = e.target.closest('button');
+    if(!btn) return;
+    const id = btn.dataset.id;
+    if(btn.dataset.action === 'inc') changeQty(id, 1);
+    if(btn.dataset.action === 'dec') changeQty(id, -1);
+    if(btn.dataset.action === 'remove') removeItem(id);
+  });
+
+  document.getElementById('cartToggle').addEventListener('click', openDrawer);
+  document.getElementById('closeDrawer').addEventListener('click', closeDrawer);
+  overlay.addEventListener('click', function(){ closeDrawer(); closeModal(); });
+  document.getElementById('openCheckout').addEventListener('click', openModal);
+
+  renderProducts();
+  renderCart();
+})();
+</script>
+
+</body>
+</html>
